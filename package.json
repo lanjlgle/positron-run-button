@@ -1,0 +1,94 @@
+{
+  "name": "positron-run-button",
+  "displayName": "Positron Run Button",
+  "description": "Adds a custom Run split button (Run + dropdown menu) to the Positron editor action bar. Run executes the current line, selection, or statement (same as Ctrl+Enter / Execute Code); the dropdown keeps the original Run commands.",
+  "version": "0.0.3",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:submenuitem.EditorTitleRun"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "submenuitem.EditorTitleRun",
+        "title": "Run",
+        "category": "Positron Run Button",
+        "icon": "$(play)",
+        "actionBarOptions": {
+          "controlType": "button",
+          "displayTitle": true
+        }
+      }
+    ],
+    "submenus": [
+      {
+        "id": "positronRunButton.runMenu",
+        "label": "Run Menu",
+        "icon": "$(chevron-down)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "submenuitem.EditorTitleRun",
+          "group": "navigation@-2",
+          "when": "isPositron && (editorLangId == r || editorLangId == python)"
+        }
+      ],
+      "editor/actions/left": [
+        {
+          "submenu": "positronRunButton.runMenu",
+          "group": "00_run_menu@0",
+          "when": "isPositron && (editorLangId == r || editorLangId == python)"
+        }
+      ],
+      "positronRunButton.runMenu": [
+        {
+          "command": "r.sourceCurrentFileWithEcho",
+          "group": "0_source@0",
+          "when": "editorLangId == r && !isRPackage"
+        },
+        {
+          "command": "r.sourceCurrentFile",
+          "group": "0_source@1",
+          "when": "editorLangId == r && !isRPackage"
+        },
+        {
+          "command": "python.execInConsole",
+          "group": "0_source@0",
+          "when": "editorLangId == python && shellExecutionSupported && resource not in pythonAppResources"
+        },
+        {
+          "command": "python.execSelectionInConsole",
+          "group": "0_source@1",
+          "when": "editorLangId == python && shellExecutionSupported"
+        },
+        {
+          "command": "python.execInTerminal-icon",
+          "group": "0_source@2",
+          "when": "editorLangId == python && shellExecutionSupported"
+        },
+        {
+          "command": "workbench.action.positronConsole.executeCode",
+          "group": "1_run@0",
+          "when": "editorLangId == r || editorLangId == python"
+        },
+        {
+          "command": "python.debugInTerminal",
+          "group": "2_debug@0",
+          "when": "editorLangId == python && shellExecutionSupported"
+        }
+      ]
+    }
+  }
+}
