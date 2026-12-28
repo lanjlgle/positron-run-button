@@ -25,7 +25,7 @@ For non-matching files (or without the extension active), the built-in Run menu 
 - `package.json` — manifest: command, icon (`$(play)`), action bar options, submenu and menu contributions.
 - `extension.js` — command implementation delegating to `workbench.action.positronConsole.executeCode`.
 - `scripts/build-vsix.ps1` — builds `dist/positron-run-button-0.0.3.vsix` without Node.js/npm.
-- `log.md` — development log and reproduction notes.
+- `dist/positron-run-button-0.0.3.vsix` — ready-to-install VSIX artifact.
 
 ## Build / install
 
